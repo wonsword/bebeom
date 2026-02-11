@@ -1,0 +1,1453 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>비범 BeBEOM | Korean Soul Food</title>
+    <meta name="description" content="코리안 소울푸드 비범 - 평범함을 넘어선 특별한 한식의 재해석. 익숙한 한식에 트렌디한 감각을 더해 세상에 없던 맛을 제안합니다.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;900&family=Noto+Serif+KR:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --green-dark: #4A6741;
+            --green-mid: #6B8F5E;
+            --green-light: #8BA87E;
+            --green-pale: #C5D4B3;
+            --beige: #F5F0E6;
+            --beige-dark: #E8DFD0;
+            --beige-light: #FAF7F2;
+            --wood: #8B7355;
+            --wood-dark: #5C4A32;
+            --wood-light: #B89E7A;
+            --text-dark: #2C2418;
+            --text-mid: #5A4D3E;
+            --text-light: #8C7E6E;
+            --white: #FFFFFF;
+            --black: #1A1A1A;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+            color: var(--text-dark);
+            background-color: var(--beige-light);
+            overflow-x: hidden;
+            line-height: 1.8;
+        }
+
+        /* ========== SCROLLBAR ========== */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--beige); }
+        ::-webkit-scrollbar-thumb { background: var(--green-mid); border-radius: 4px; }
+
+        /* ========== NAVIGATION ========== */
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 0 60px;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: all 0.4s ease;
+            background: transparent;
+        }
+
+        .nav.scrolled {
+            background: rgba(245, 240, 230, 0.95);
+            backdrop-filter: blur(20px);
+            box-shadow: 0 2px 30px rgba(0,0,0,0.08);
+            height: 70px;
+        }
+
+        .nav-logo img {
+            height: 45px;
+            transition: all 0.4s ease;
+            filter: brightness(0) invert(1);
+        }
+
+        .nav.scrolled .nav-logo img {
+            filter: none;
+            height: 40px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--white);
+            font-size: 0.9rem;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav.scrolled .nav-links a {
+            color: var(--text-dark);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--green-mid);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-mobile-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            z-index: 1001;
+        }
+
+        .nav-mobile-toggle span {
+            display: block;
+            width: 25px;
+            height: 2px;
+            background: var(--white);
+            transition: all 0.3s ease;
+        }
+
+        .nav.scrolled .nav-mobile-toggle span {
+            background: var(--text-dark);
+        }
+
+        /* ========== HERO ========== */
+        .hero {
+            position: relative;
+            height: 100vh;
+            min-height: 700px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .hero-slider {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+        }
+
+        .hero-slide {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            transition: opacity 1.5s ease;
+        }
+
+        .hero-slide.active {
+            opacity: 1;
+        }
+
+        .hero-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                to bottom,
+                rgba(26, 26, 26, 0.4) 0%,
+                rgba(26, 26, 26, 0.2) 40%,
+                rgba(26, 26, 26, 0.3) 70%,
+                rgba(26, 26, 26, 0.7) 100%
+            );
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            color: var(--white);
+            padding: 0 20px;
+        }
+
+        .hero-logo {
+            width: 320px;
+            max-width: 80vw;
+            margin-bottom: 30px;
+            filter: brightness(0) invert(1);
+            animation: fadeInUp 1s ease 0.3s both;
+        }
+
+        .hero-tagline {
+            font-family: 'Noto Serif KR', serif;
+            font-size: 1.2rem;
+            font-weight: 400;
+            letter-spacing: 4px;
+            opacity: 0.9;
+            animation: fadeInUp 1s ease 0.6s both;
+        }
+
+        .hero-sub {
+            font-size: 0.95rem;
+            font-weight: 300;
+            margin-top: 15px;
+            opacity: 0.75;
+            letter-spacing: 1px;
+            animation: fadeInUp 1s ease 0.9s both;
+        }
+
+        .hero-scroll {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 2;
+            animation: fadeInUp 1s ease 1.2s both;
+        }
+
+        .hero-scroll a {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            color: var(--white);
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+            opacity: 0.7;
+            transition: opacity 0.3s;
+        }
+
+        .hero-scroll a:hover { opacity: 1; }
+
+        .scroll-line {
+            width: 1px;
+            height: 40px;
+            background: var(--white);
+            animation: scrollPulse 2s ease infinite;
+        }
+
+        @keyframes scrollPulse {
+            0%, 100% { transform: scaleY(1); opacity: 1; }
+            50% { transform: scaleY(0.5); opacity: 0.4; }
+        }
+
+        /* ========== SECTION COMMONS ========== */
+        section {
+            padding: 120px 60px;
+        }
+
+        .section-label {
+            font-size: 0.75rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--green-mid);
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .section-title {
+            font-family: 'Noto Serif KR', serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            line-height: 1.4;
+            margin-bottom: 25px;
+            color: var(--text-dark);
+        }
+
+        .section-desc {
+            font-size: 1.05rem;
+            line-height: 2;
+            color: var(--text-mid);
+            max-width: 680px;
+            font-weight: 300;
+        }
+
+        /* ========== ABOUT SECTION ========== */
+        .about {
+            background: var(--beige-light);
+            display: flex;
+            align-items: center;
+            gap: 80px;
+        }
+
+        .about-text {
+            flex: 1;
+        }
+
+        .about-visual {
+            flex: 1;
+            position: relative;
+        }
+
+        .about-img-main {
+            width: 100%;
+            border-radius: 12px;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.12);
+        }
+
+        .about-img-float {
+            position: absolute;
+            width: 200px;
+            bottom: -30px;
+            left: -40px;
+            border-radius: 12px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+            border: 4px solid var(--beige-light);
+        }
+
+        .about-highlight {
+            display: inline-block;
+            background: linear-gradient(transparent 60%, var(--green-pale) 60%);
+            font-weight: 500;
+        }
+
+        /* ========== VALUES SECTION ========== */
+        .values {
+            background: var(--green-dark);
+            color: var(--white);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .values::before {
+            content: '';
+            position: absolute;
+            top: -200px;
+            right: -200px;
+            width: 500px;
+            height: 500px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.03);
+        }
+
+        .values .section-label { color: var(--green-pale); }
+        .values .section-title { color: var(--white); }
+        .values .section-desc { color: rgba(255,255,255,0.7); }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 50px;
+            margin-top: 60px;
+        }
+
+        .value-card {
+            padding: 45px 35px;
+            border-radius: 16px;
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,255,255,0.1);
+            transition: all 0.4s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .value-card:hover {
+            background: rgba(255,255,255,0.1);
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        }
+
+        .value-num {
+            font-family: 'Noto Serif KR', serif;
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--green-pale);
+            opacity: 0.5;
+            margin-bottom: 20px;
+            line-height: 1;
+        }
+
+        .value-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+
+        .value-desc {
+            font-size: 0.95rem;
+            line-height: 1.9;
+            color: rgba(255,255,255,0.7);
+            font-weight: 300;
+        }
+
+        /* ========== MENU SECTION ========== */
+        .menu {
+            background: var(--beige);
+            text-align: center;
+        }
+
+        .menu-intro {
+            max-width: 600px;
+            margin: 0 auto 20px;
+        }
+
+        .menu-badge {
+            display: inline-block;
+            background: var(--green-dark);
+            color: var(--white);
+            padding: 8px 24px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            letter-spacing: 1px;
+            margin-bottom: 50px;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 35px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .menu-item {
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.4s ease;
+        }
+
+        .menu-item:hover {
+            transform: translateY(-12px);
+        }
+
+        .menu-item-img-wrap {
+            width: 100%;
+            aspect-ratio: 1;
+            border-radius: 50%;
+            overflow: hidden;
+            background: var(--beige-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 18px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            transition: all 0.4s ease;
+            padding: 10px;
+        }
+
+        .menu-item:hover .menu-item-img-wrap {
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+            background: var(--white);
+        }
+
+        .menu-item-img-wrap img {
+            width: 90%;
+            height: 90%;
+            object-fit: contain;
+        }
+
+        .menu-item-name {
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: var(--text-dark);
+            line-height: 1.5;
+        }
+
+        .menu-item-sub {
+            font-size: 0.8rem;
+            color: var(--text-light);
+            font-weight: 300;
+            margin-top: 4px;
+        }
+
+        /* Menu category divider */
+        .menu-category {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 30px 0 10px;
+        }
+
+        .menu-category h3 {
+            font-family: 'Noto Serif KR', serif;
+            font-size: 1.5rem;
+            color: var(--green-dark);
+            font-weight: 600;
+            position: relative;
+            display: inline-block;
+        }
+
+        .menu-category h3::before,
+        .menu-category h3::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            width: 60px;
+            height: 1px;
+            background: var(--green-light);
+        }
+        .menu-category h3::before { right: calc(100% + 20px); }
+        .menu-category h3::after { left: calc(100% + 20px); }
+
+        /* ========== ONE PLACE SECTION ========== */
+        .oneplace {
+            background: var(--beige-light);
+            text-align: center;
+            position: relative;
+        }
+
+        .oneplace-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .oneplace-big {
+            font-family: 'Noto Serif KR', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--green-dark);
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        .oneplace-tags {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 30px;
+        }
+
+        .oneplace-tag {
+            padding: 10px 28px;
+            border: 2px solid var(--green-mid);
+            border-radius: 50px;
+            font-size: 0.95rem;
+            color: var(--green-dark);
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .oneplace-tag:hover {
+            background: var(--green-dark);
+            color: var(--white);
+        }
+
+        /* ========== ATMOSPHERE SECTION ========== */
+        .atmosphere {
+            background: var(--text-dark);
+            color: var(--white);
+            padding-bottom: 0;
+        }
+
+        .atmosphere .section-label { color: var(--green-pale); }
+        .atmosphere .section-title { color: var(--white); }
+        .atmosphere .section-desc { color: rgba(255,255,255,0.6); }
+
+        .atmo-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .atmo-gallery {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-template-rows: 300px 300px;
+            gap: 8px;
+        }
+
+        .atmo-gallery .atmo-img:nth-child(1) {
+            grid-column: 1 / 3;
+            grid-row: 1 / 3;
+        }
+
+        .atmo-img {
+            overflow: hidden;
+            position: relative;
+        }
+
+        .atmo-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .atmo-img:hover img {
+            transform: scale(1.05);
+        }
+
+        /* ========== LIVE/POPULARITY SECTION ========== */
+        .live {
+            background: var(--beige-light);
+            overflow: hidden;
+        }
+
+        .live-layout {
+            display: flex;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .live-text {
+            flex: 1;
+            min-width: 350px;
+        }
+
+        .live-gallery {
+            flex: 1.5;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+        }
+
+        .live-img {
+            border-radius: 12px;
+            overflow: hidden;
+            aspect-ratio: 3/4;
+        }
+
+        .live-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .live-img:hover img {
+            transform: scale(1.05);
+        }
+
+        .live-stat {
+            display: flex;
+            gap: 40px;
+            margin-top: 40px;
+        }
+
+        .live-stat-item {
+            text-align: left;
+        }
+
+        .live-stat-num {
+            font-family: 'Noto Serif KR', serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--green-dark);
+            line-height: 1.2;
+        }
+
+        .live-stat-label {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            font-weight: 400;
+            margin-top: 4px;
+        }
+
+        /* ========== FRANCHISE SECTION ========== */
+        .franchise {
+            background: linear-gradient(135deg, var(--green-dark) 0%, #3A5232 100%);
+            color: var(--white);
+            text-align: center;
+        }
+
+        .franchise .section-label { color: var(--green-pale); }
+        .franchise .section-title { color: var(--white); margin-bottom: 15px; }
+
+        .franchise-desc {
+            color: rgba(255,255,255,0.7);
+            max-width: 600px;
+            margin: 0 auto 60px;
+            font-size: 1rem;
+            font-weight: 300;
+            line-height: 1.9;
+        }
+
+        .franchise-stats {
+            display: flex;
+            justify-content: center;
+            gap: 80px;
+            flex-wrap: wrap;
+        }
+
+        .franchise-stat {
+            text-align: center;
+        }
+
+        .franchise-stat-num {
+            font-family: 'Noto Serif KR', serif;
+            font-size: 3.5rem;
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 8px;
+        }
+
+        .franchise-stat-unit {
+            font-size: 1.2rem;
+            font-weight: 300;
+        }
+
+        .franchise-stat-label {
+            font-size: 0.9rem;
+            opacity: 0.65;
+            margin-top: 5px;
+        }
+
+        .franchise-badges {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 60px;
+            flex-wrap: wrap;
+        }
+
+        .franchise-badge {
+            padding: 14px 30px;
+            border: 1px solid rgba(255,255,255,0.25);
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 400;
+            color: rgba(255,255,255,0.85);
+            letter-spacing: 0.5px;
+        }
+
+        /* ========== LOCATION SECTION ========== */
+        .location {
+            background: var(--beige);
+        }
+
+        .location-header {
+            text-align: center;
+            margin-bottom: 70px;
+        }
+
+        .location-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .location-card {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 35px 30px;
+            transition: all 0.4s ease;
+            border: 1px solid rgba(0,0,0,0.04);
+        }
+
+        .location-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+        }
+
+        .location-card-badge {
+            display: inline-block;
+            padding: 4px 14px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+
+        .badge-direct {
+            background: var(--green-dark);
+            color: var(--white);
+        }
+
+        .badge-franchise {
+            background: var(--beige-dark);
+            color: var(--wood-dark);
+        }
+
+        .location-card-name {
+            font-family: 'Noto Serif KR', serif;
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: var(--text-dark);
+        }
+
+        .location-card-addr {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            line-height: 1.7;
+        }
+
+        .location-card-addr svg {
+            width: 14px;
+            height: 14px;
+            vertical-align: middle;
+            margin-right: 4px;
+            fill: var(--green-mid);
+        }
+
+        /* ========== INSTAGRAM CTA ========== */
+        .instagram {
+            background: var(--beige-light);
+            text-align: center;
+            padding: 80px 60px;
+        }
+
+        .insta-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: var(--text-dark);
+            font-size: 1.1rem;
+            font-weight: 500;
+            padding: 18px 40px;
+            border: 2px solid var(--text-dark);
+            border-radius: 50px;
+            transition: all 0.3s ease;
+        }
+
+        .insta-link:hover {
+            background: var(--text-dark);
+            color: var(--white);
+        }
+
+        .insta-link svg {
+            width: 24px;
+            height: 24px;
+        }
+
+        /* ========== FOOTER ========== */
+        .footer {
+            background: var(--text-dark);
+            color: rgba(255,255,255,0.5);
+            padding: 50px 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-logo img {
+            height: 35px;
+            filter: brightness(0) invert(1);
+            opacity: 0.5;
+        }
+
+        .footer-text {
+            font-size: 0.8rem;
+            text-align: right;
+            line-height: 1.8;
+        }
+
+        /* ========== ANIMATIONS ========== */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .reveal.revealed {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .reveal-delay-1 { transition-delay: 0.1s; }
+        .reveal-delay-2 { transition-delay: 0.2s; }
+        .reveal-delay-3 { transition-delay: 0.3s; }
+        .reveal-delay-4 { transition-delay: 0.4s; }
+        .reveal-delay-5 { transition-delay: 0.5s; }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 1024px) {
+            section { padding: 80px 40px; }
+            .nav { padding: 0 30px; }
+            .section-title { font-size: 2rem; }
+            .menu-grid { grid-template-columns: repeat(4, 1fr); gap: 25px; }
+            .values-grid { grid-template-columns: repeat(2, 1fr); gap: 30px; }
+            .about { flex-direction: column; gap: 50px; }
+            .live-layout { flex-direction: column; gap: 50px; }
+            .live-text { min-width: unset; }
+            .franchise-stats { gap: 50px; }
+            .atmo-gallery { grid-template-rows: 250px 250px; }
+        }
+
+        @media (max-width: 768px) {
+            section { padding: 70px 24px; }
+            .nav { padding: 0 20px; }
+            .nav-links { display: none; }
+            .nav-mobile-toggle { display: flex; }
+            .nav-links.open {
+                display: flex;
+                flex-direction: column;
+                position: fixed;
+                top: 0;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                background: rgba(74, 103, 65, 0.97);
+                backdrop-filter: blur(20px);
+                align-items: center;
+                justify-content: center;
+                gap: 30px;
+                z-index: 999;
+            }
+            .nav-links.open a {
+                color: var(--white) !important;
+                font-size: 1.3rem;
+            }
+            .hero-logo { width: 220px; }
+            .hero-tagline { font-size: 1rem; letter-spacing: 2px; }
+            .section-title { font-size: 1.7rem; }
+            .section-desc { font-size: 0.95rem; }
+            .values-grid { grid-template-columns: 1fr; }
+            .menu-grid { grid-template-columns: repeat(3, 1fr); gap: 20px; }
+            .menu-item-img-wrap { padding: 8px; }
+            .menu-item-name { font-size: 0.85rem; }
+            .atmo-gallery {
+                grid-template-columns: repeat(2, 1fr);
+                grid-template-rows: 200px 200px 200px;
+            }
+            .atmo-gallery .atmo-img:nth-child(1) {
+                grid-column: 1 / 3;
+                grid-row: 1 / 2;
+            }
+            .live-gallery { grid-template-columns: repeat(2, 1fr); }
+            .live-stat { gap: 25px; }
+            .live-stat-num { font-size: 1.8rem; }
+            .franchise-stats { gap: 30px; }
+            .franchise-stat-num { font-size: 2.5rem; }
+            .footer { flex-direction: column; gap: 20px; text-align: center; }
+            .footer-text { text-align: center; }
+            .location-grid { grid-template-columns: 1fr; }
+            .oneplace-big { font-size: 1.5rem; }
+        }
+
+        @media (max-width: 480px) {
+            .menu-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+            .hero-logo { width: 180px; }
+            .hero-tagline { font-size: 0.85rem; }
+            .atmo-gallery {
+                grid-template-columns: 1fr 1fr;
+                grid-template-rows: 180px 180px 180px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ========== NAVIGATION ========== -->
+    <nav class="nav" id="nav">
+        <div class="nav-logo">
+            <a href="#hero">
+                <img src="img/logo/KakaoTalk_20260108_184536516_02.png" alt="BeBEOM">
+            </a>
+        </div>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#about">ABOUT</a></li>
+            <li><a href="#values">PROMISE</a></li>
+            <li><a href="#menu">MENU</a></li>
+            <li><a href="#atmosphere">SPACE</a></li>
+            <li><a href="#location">LOCATION</a></li>
+            <li><a href="#franchise">FRANCHISE</a></li>
+        </ul>
+        <div class="nav-mobile-toggle" id="mobileToggle" onclick="toggleMobile()">
+            <span></span><span></span><span></span>
+        </div>
+    </nav>
+
+    <!-- ========== HERO ========== -->
+    <section class="hero" id="hero">
+        <div class="hero-slider">
+            <div class="hero-slide active">
+                <img src="img/main/KakaoTalk_20260118_122130531.jpg" alt="비범 외관">
+            </div>
+            <div class="hero-slide">
+                <img src="img/main/KakaoTalk_20260118_122130531_04.jpg" alt="비범 내부">
+            </div>
+            <div class="hero-slide">
+                <img src="img/main/KakaoTalk_20260108_124556168_01.jpg" alt="비범 인테리어">
+            </div>
+            <div class="hero-slide">
+                <img src="img/main/KakaoTalk_20260118_121944376_02.jpg" alt="비범 매장">
+            </div>
+        </div>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <img src="img/logo/KakaoTalk_20260108_184536516.png" alt="비범 로고" class="hero-logo">
+            <p class="hero-tagline">KOREAN SOUL FOOD</p>
+            <p class="hero-sub">평범함을 넘어선 특별한 한식의 재해석</p>
+        </div>
+        <div class="hero-scroll">
+            <a href="#about">
+                <span>SCROLL</span>
+                <span class="scroll-line"></span>
+            </a>
+        </div>
+    </section>
+
+    <!-- ========== ABOUT ========== -->
+    <section class="about" id="about">
+        <div class="about-text reveal">
+            <p class="section-label">About BeBEOM</p>
+            <h2 class="section-title">익숙한 한식에<br>트렌디한 감각을 더하다</h2>
+            <p class="section-desc">
+                우리는 매일 먹는 한식이 왜 항상 평범해야만 하는지에 대한 고민에서 시작했습니다.
+                <br><br>
+                <span class="about-highlight">'비범'</span>은 우리에게 가장 편안한 소울푸드인 한식을 베이스로,
+                독창적인 조리법과 감각적인 비주얼을 입혀 고객님들께 <span class="about-highlight">일상의 특별함</span>을 선물합니다.
+                <br><br>
+                어디에도 중복되지 않는 독창적인 퓨전 한식 메뉴 구성, 나이와 성별을 가리지 않는 트렌디한 감각과 자극적이지 않은 맛. 그것이 비범이 추구하는 가치입니다.
+            </p>
+        </div>
+        <div class="about-visual reveal reveal-delay-2">
+            <img src="img/main/KakaoTalk_20260118_122130531.jpg" alt="비범 매장 외관" class="about-img-main">
+            <img src="img/main/KakaoTalk_20260108_124556168_02.jpg" alt="비범 내부" class="about-img-float">
+        </div>
+    </section>
+
+    <!-- ========== VALUES ========== -->
+    <section class="values" id="values">
+        <div class="reveal">
+            <p class="section-label">Our Promise</p>
+            <h2 class="section-title">비범이 약속하는<br>세 가지 가치</h2>
+        </div>
+        <div class="values-grid">
+            <div class="value-card reveal reveal-delay-1">
+                <div class="value-num">01</div>
+                <h3 class="value-title">어디서도 본 적 없는<br>'비범한' 레시피</h3>
+                <p class="value-desc">
+                    단순한 퓨전이 아닙니다. 한식 고유의 깊은 맛은 살리되, 현대적인 조리 기법과 이색적인 식재료의 조합을 통해 '아는 맛의 기분 좋은 배신'을 선보입니다. 첫 입에 느껴지는 놀라움과 마지막 입까지 이어지는 조화로움을 경험해 보세요.
+                </p>
+            </div>
+            <div class="value-card reveal reveal-delay-2">
+                <div class="value-num">02</div>
+                <h3 class="value-title">눈으로 먼저 즐기는<br>'감각적인 비주얼'</h3>
+                <p class="value-desc">
+                    음식은 입으로 먹기 전, 눈으로 먼저 맛본다고 믿습니다. 비범의 모든 메뉴는 정갈하면서도 세련된 플레이팅을 통해 SNS에 담고 싶은 예술적인 비주얼을 자랑합니다. 소중한 사람과의 특별한 테이블을 만들어 드립니다.
+                </p>
+            </div>
+            <div class="value-card reveal reveal-delay-3">
+                <div class="value-num">03</div>
+                <h3 class="value-title">트렌디하지만<br>가볍지 않은 '진심'</h3>
+                <p class="value-desc">
+                    트렌드를 쫓되 한식의 본질인 '정성'을 놓치지 않습니다. 엄선된 제철 식재료를 사용하여 건강하고 바른 먹거리를 제공하며, 모든 소스와 베이스는 비범만의 노하우가 담긴 비법 레시피로 직접 조리합니다.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== MENU ========== -->
+    <section class="menu" id="menu">
+        <div class="menu-intro reveal">
+            <p class="section-label">Signature Menu</p>
+            <h2 class="section-title">비범의 시그니처</h2>
+            <p class="section-desc" style="margin: 0 auto 10px;">
+                여러 매장을 가야 맛볼 수 있는 음식들을 한 곳에서.<br>
+                국수, 수육, 국밥, 비빔밥, 갈비, 막국수까지.
+            </p>
+            <span class="menu-badge">All in One Korean Soul Food</span>
+        </div>
+
+        <div class="menu-grid">
+            <!-- Main Signatures -->
+            <div class="menu-category"><h3>Main</h3></div>
+
+            <div class="menu-item reveal reveal-delay-1">
+                <div class="menu-item-img-wrap">
+                    <img src="img/menu_clean/우대갈비.png" alt="비범 우대갈비">
+                </div>
+                <p class="menu-item-name">비범 우대갈비</p>
+                <p class="menu-item-sub">Signature</p>
+            </div>
+            <div class="menu-item reveal reveal-delay-2">
+                <div class="menu-item-img-wrap">
+                    <img src="img/menu_clean/고추장-동파육.png" alt="고추장 동파육">
+                </div>
+                <p class="menu-item-name">시그니처<br>고추장 동파육</p>
+                <p class="menu-item-sub">Signature</p>
+            </div>
+            <div class="menu-item reveal reveal-delay-3">
+                <div class="menu-item-img-wrap">
+                    <img src="img/menu_clean/튀김수육.png" alt="크림 튀김 수육">
+                </div>
+                <p class="menu-item-name">비범<br>크림 튀김 수육</p>
+                <p class="menu-item-sub">Signature</p>
+            </div>
+            <div class="menu-item reveal reveal-delay-4">
+                <div class="menu-item-img-wrap">
+                    <img src="img/menu_clean/비범-쌈밥.png" alt="비범 쌈밥">
+                </div>
+                <p class="menu-item-name">비범 쌈밥</p>
+                <p class="menu-item-sub">Signature</p>
+            </div>
+            <div class="menu-item reveal reveal-delay-5">
+                <div class="menu-item-img-wrap">
+                    <img src="img/menu_clean/들기름-막국수.png" alt="들기름 막국수">
+                </div>
+                <p class="menu-item-name">깻잎 페스토<br>들기름 막국수</p>
+                <p class="menu-item-sub">Signature</p>
+            </div>
+
+            <!-- Bowls & Noodles -->
+            <div class="menu-category"><h3>Bowl & Noodle</h3></div>
+
+            <div class="menu-item reveal reveal-delay-1">
+                <div class="menu-item-img-wrap">
+                    <img src="img/menu_clean/아보카도-육회비빔밥.png" alt="아보카도 육회비빔밥">
+                </div>
+                <p class="menu-item-name">아보카도<br>육회비빔밥</p>
+            </div>
+            <div class="menu-item reveal reveal-delay-2">
+                <div class="menu-item-img-wrap">
+                    <img src="img/menu_clean/어흥곰탕.png" alt="어흥곰탕">
+                </div>
+                <p class="menu-item-name">어흥곰탕</p>
+            </div>
+            <div class="menu-item reveal reveal-delay-3">
+                <div class="menu-item-img-wrap">
+                    <img src="img/menu_clean/어흥국수.png" alt="어흥국수">
+                </div>
+                <p class="menu-item-name">어흥국수</p>
+            </div>
+            <div class="menu-item reveal reveal-delay-4">
+                <div class="menu-item-img-wrap">
+                    <img src="img/menu_clean/육회비빔국수.png" alt="육회비빔국수">
+                </div>
+                <p class="menu-item-name">육회비빔국수</p>
+            </div>
+            <div class="menu-item reveal reveal-delay-5">
+                <div class="menu-item-img-wrap">
+                    <img src="img/menu_clean/삼겹조림덮밥.png" alt="삼겹조림덮밥">
+                </div>
+                <p class="menu-item-name">삼겹조림덮밥</p>
+            </div>
+
+            <!-- Side & Etc -->
+            <div class="menu-category"><h3>Side</h3></div>
+
+            <div class="menu-item reveal reveal-delay-1">
+                <div class="menu-item-img-wrap">
+                    <img src="img/menu_clean/범까스.png" alt="범까스">
+                </div>
+                <p class="menu-item-name">범까스</p>
+            </div>
+            <div class="menu-item reveal reveal-delay-2">
+                <div class="menu-item-img-wrap">
+                    <img src="img/menu_clean/닭강정.png" alt="닭강정">
+                </div>
+                <p class="menu-item-name">닭강정</p>
+            </div>
+            <div class="menu-item reveal reveal-delay-3">
+                <div class="menu-item-img-wrap">
+                    <img src="img/menu_clean/명란감태주먹밥.png" alt="명란감태주먹밥">
+                </div>
+                <p class="menu-item-name">명란감태주먹밥</p>
+            </div>
+            <div class="menu-item reveal reveal-delay-4">
+                <div class="menu-item-img-wrap">
+                    <img src="img/menu_clean/명란고로케.png" alt="명란고로게">
+                </div>
+                <p class="menu-item-name">명란고로케</p>
+            </div>
+
+            <!-- Drinks -->
+            <div class="menu-category"><h3>Drink</h3></div>
+
+            <div class="menu-item reveal reveal-delay-1">
+                <div class="menu-item-img-wrap">
+                    <img src="img/menu_clean/범막걸리.png" alt="범막걸리">
+                </div>
+                <p class="menu-item-name">범막걸리</p>
+            </div>
+            <div class="menu-item reveal reveal-delay-2">
+                <div class="menu-item-img-wrap">
+                    <img src="img/menu_clean/매실.png" alt="매실">
+                </div>
+                <p class="menu-item-name">매실</p>
+            </div>
+            <div class="menu-item reveal reveal-delay-3">
+                <div class="menu-item-img-wrap">
+                    <img src="img/menu_clean/베리식혜.png" alt="베리식혜">
+                </div>
+                <p class="menu-item-name">베리식혜</p>
+            </div>
+            <div class="menu-item reveal reveal-delay-4">
+                <div class="menu-item-img-wrap">
+                    <img src="img/menu_clean/식혜.png" alt="식혜">
+                </div>
+                <p class="menu-item-name">식혜</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== ATMOSPHERE ========== -->
+    <section class="atmosphere" id="atmosphere">
+        <div class="atmo-header reveal">
+            <p class="section-label">Space & Atmosphere</p>
+            <h2 class="section-title">모던함과 한국적 미학이<br>공존하는 공간</h2>
+            <p class="section-desc" style="margin: 0 auto;">
+                따뜻한 조명과 감각적인 인테리어가 만들어내는<br>식사 시간의 풍성한 경험
+            </p>
+        </div>
+        <div class="atmo-gallery">
+            <div class="atmo-img reveal">
+                <img src="img/main/KakaoTalk_20260118_122130531_04.jpg" alt="비범 인테리어">
+            </div>
+            <div class="atmo-img reveal reveal-delay-1">
+                <img src="img/main/KakaoTalk_20260108_124556168_03.jpg" alt="비범 내부">
+            </div>
+            <div class="atmo-img reveal reveal-delay-2">
+                <img src="img/main/KakaoTalk_20260108_124556168_01.jpg" alt="비범 좌석">
+            </div>
+            <div class="atmo-img reveal reveal-delay-3">
+                <img src="img/main/KakaoTalk_20260108_124556168_02.jpg" alt="비범 입구">
+            </div>
+            <div class="atmo-img reveal reveal-delay-4">
+                <img src="img/main/KakaoTalk_20260118_122130531_05.jpg" alt="비범 공간">
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== LIVE ========== -->
+    <section class="live" id="live">
+        <div class="live-layout">
+            <div class="live-text reveal">
+                <p class="section-label">Always Crowded</p>
+                <h2 class="section-title">매일 줄 서서 먹는<br>비범한 맛집</h2>
+                <p class="section-desc">
+                    오픈 전부터 길게 늘어선 줄이 비범의 맛을 증명합니다. 남녀노소 누구나 즐길 수 있는 트렌디하면서도 자극적이지 않은 맛으로, 한 번 오시면 또 찾게 되는 곳입니다.
+                </p>
+                <div class="live-stat">
+                    <div class="live-stat-item">
+                        <div class="live-stat-num">5</div>
+                        <div class="live-stat-label">전국 매장</div>
+                    </div>
+                    <div class="live-stat-item">
+                        <div class="live-stat-num">33%</div>
+                        <div class="live-stat-label">영업이익률</div>
+                    </div>
+                    <div class="live-stat-item">
+                        <div class="live-stat-num">300<span style="font-size:1.2rem;">만</span></div>
+                        <div class="live-stat-label">일 매출</div>
+                    </div>
+                </div>
+            </div>
+            <div class="live-gallery">
+                <div class="live-img reveal reveal-delay-1">
+                    <img src="img/live/KakaoTalk_20260118_121944376_03.jpg" alt="줄서는 모습">
+                </div>
+                <div class="live-img reveal reveal-delay-2">
+                    <img src="img/live/KakaoTalk_20260118_121944376_05.jpg" alt="대기 줄">
+                </div>
+                <div class="live-img reveal reveal-delay-3">
+                    <img src="img/live/KakaoTalk_20260118_122130531_09.jpg" alt="비범 인기">
+                </div>
+                <div class="live-img reveal reveal-delay-1">
+                    <img src="img/live/KakaoTalk_20260118_121944376_06.jpg" alt="웨이팅">
+                </div>
+                <div class="live-img reveal reveal-delay-2">
+                    <img src="img/live/KakaoTalk_20260118_121944376_07.jpg" alt="매장 앞">
+                </div>
+                <div class="live-img reveal reveal-delay-3">
+                    <img src="img/live/KakaoTalk_20260118_122130531_11.jpg" alt="비범 대기">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== FRANCHISE ========== -->
+    <section class="franchise" id="franchise">
+        <div class="reveal">
+            <p class="section-label">Franchise</p>
+            <h2 class="section-title">비범과 함께<br>성장하세요</h2>
+            <p class="franchise-desc">
+                검증된 맛과 시스템으로 안정적인 수익을 만들어갑니다.<br>
+                현재 직영 3개, 가맹(전수) 2개 매장을 운영 중입니다.
+            </p>
+        </div>
+        <div class="franchise-stats">
+            <div class="franchise-stat reveal reveal-delay-1">
+                <div class="franchise-stat-num">300<span class="franchise-stat-unit">만</span></div>
+                <div class="franchise-stat-label">일 매출</div>
+            </div>
+            <div class="franchise-stat reveal reveal-delay-2">
+                <div class="franchise-stat-num">6,500<span class="franchise-stat-unit">만</span></div>
+                <div class="franchise-stat-label">월 매출</div>
+            </div>
+            <div class="franchise-stat reveal reveal-delay-3">
+                <div class="franchise-stat-num">2,000<span class="franchise-stat-unit">만</span></div>
+                <div class="franchise-stat-label">영업이익</div>
+            </div>
+            <div class="franchise-stat reveal reveal-delay-4">
+                <div class="franchise-stat-num">33<span class="franchise-stat-unit">%</span></div>
+                <div class="franchise-stat-label">수익률</div>
+            </div>
+        </div>
+        <div class="franchise-badges reveal reveal-delay-3">
+            <span class="franchise-badge">독창적인 퓨전 한식 메뉴</span>
+            <span class="franchise-badge">폭넓은 고객층</span>
+            <span class="franchise-badge">검증된 수익 모델</span>
+            <span class="franchise-badge">체계적인 전수 교육</span>
+        </div>
+    </section>
+
+    <!-- ========== LOCATION ========== -->
+    <section class="location" id="location">
+        <div class="location-header reveal">
+            <p class="section-label">Location</p>
+            <h2 class="section-title">매장 안내</h2>
+        </div>
+        <div class="location-grid">
+            <div class="location-card reveal reveal-delay-1">
+                <span class="location-card-badge badge-direct">직영</span>
+                <h3 class="location-card-name">본점</h3>
+                <p class="location-card-addr">
+                    <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                    대전 동구 수향길 99
+                </p>
+            </div>
+            <div class="location-card reveal reveal-delay-2">
+                <span class="location-card-badge badge-direct">직영</span>
+                <h3 class="location-card-name">문지점</h3>
+                <p class="location-card-addr">
+                    <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                    대전 유성구 문지로 316번길 54-16
+                </p>
+            </div>
+            <div class="location-card reveal reveal-delay-3">
+                <span class="location-card-badge badge-direct">직영</span>
+                <h3 class="location-card-name">광교 아브뉴프랑점</h3>
+                <p class="location-card-addr">
+                    <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                    경기 수원시 영통구 센트럴타운로 85
+                </p>
+            </div>
+            <div class="location-card reveal reveal-delay-4">
+                <span class="location-card-badge badge-franchise">가맹(전수)</span>
+                <h3 class="location-card-name">청주점</h3>
+                <p class="location-card-addr">
+                    <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                    충북 청주시 청원구 상당로 314
+                </p>
+            </div>
+            <div class="location-card reveal reveal-delay-5">
+                <span class="location-card-badge badge-franchise">가맹(전수)</span>
+                <h3 class="location-card-name">구로점</h3>
+                <p class="location-card-addr">
+                    <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                    서울 구로구 디지털로26길 38
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== INSTAGRAM CTA ========== -->
+    <section class="instagram">
+        <div class="reveal">
+            <p class="section-label" style="margin-bottom: 25px;">Follow Us</p>
+            <a href="https://www.instagram.com/bebeom.official?igsh=MWxpeGVicDJkMXg5bA==" target="_blank" rel="noopener noreferrer" class="insta-link">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                @bebeom.official
+            </a>
+        </div>
+    </section>
+
+    <!-- ========== FOOTER ========== -->
+    <footer class="footer">
+        <div class="footer-logo">
+            <img src="img/logo/KakaoTalk_20260108_184536516_02.png" alt="BeBEOM">
+        </div>
+        <div class="footer-text">
+            Korean Soul Food, BeBEOM<br>
+            &copy; 2026 비범. All Rights Reserved.
+        </div>
+    </footer>
+
+    <!-- ========== SCRIPTS ========== -->
+    <script>
+        // Navigation scroll effect
+        const nav = document.getElementById('nav');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 80) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+        });
+
+        // Mobile menu toggle
+        function toggleMobile() {
+            const navLinks = document.getElementById('navLinks');
+            navLinks.classList.toggle('open');
+        }
+
+        // Close mobile menu on link click
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('navLinks').classList.remove('open');
+            });
+        });
+
+        // Hero slider
+        const slides = document.querySelectorAll('.hero-slide');
+        let currentSlide = 0;
+        setInterval(() => {
+            slides[currentSlide].classList.remove('active');
+            currentSlide = (currentSlide + 1) % slides.length;
+            slides[currentSlide].classList.add('active');
+        }, 5000);
+
+        // Scroll reveal animation
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('revealed');
+                }
+            });
+        }, {
+            threshold: 0.15,
+            rootMargin: '0px 0px -50px 0px'
+        });
+
+        revealElements.forEach(el => revealObserver.observe(el));
+
+        // Counter animation for stats
+        function animateCounter(el, target, suffix = '') {
+            let current = 0;
+            const increment = target / 60;
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                    current = target;
+                    clearInterval(timer);
+                }
+                el.textContent = Math.floor(current).toLocaleString() + suffix;
+            }, 16);
+        }
+    </script>
+</body>
+</html>
